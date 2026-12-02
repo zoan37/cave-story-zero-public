@@ -219,8 +219,13 @@ class PortableAVMemEngine:
         if capture_mindview:
             # Genuine Eyes focus map (15x20): mean spatial-attention across all 192 ViT detectors
             vis_map = att_vis[0].mean(dim=-1).view(net.gh, net.gw).cpu().numpy()  # (15, 20)
-            # Genuine Ears patch activation energy (14 stereo patches)
-            aud_energy = aud_tok[0].float().norm(dim=-1).cpu().numpy()  # (14,)
+            # Genuine Ears patch activation: exact amax-pooler channel win-share across the 14 stereo patches
+            # (weighted by per-patch stereo RMS amplitude so silent frames settle cleanly to floor)
+            at_f = aud_tok[0].float()  # (14, 128)
+            win_share = (at_f >= at_f.amax(dim=0, keepdim=True) - 1e-4).float().mean(dim=-1)  # (14,), mean~0.071
+            patch_rms = aud_x[0].float().pow(2).mean(dim=-1).sqrt()  # (14,)
+            aud_gain = (patch_rms * 7.5).clamp(0.0, 1.0)
+            aud_energy = (win_share * (0.25 + 0.75 * aud_gain)).cpu().numpy()  # (14,)
             # Genuine Episodic memory recall distribution (24 log-spaced keyframes, averaged across L1/L3/L5)
             ep_w = (ep_attn_accum / float(len(net.ep_xattn_layers))).cpu().numpy()  # (24,)
             ep_v = ep_valid.cpu().numpy()
@@ -362,14 +367,15 @@ class MindViewDashboard:
         frame[ys_l, xs] = (65, 225, 255)
         frame[ys_r, xs] = (255, 175, 65)
 
-        # 14 Audio Transformer Patch bars (right half x=1066..1248)
+        # 14 Audio Transformer Patch bars (right half x=1066..1248): exact amax-pooler win-share!
         ae = mv["aud_energy"]
-        self.aud_ema = ae if self.aud_ema is None else (0.5 * self.aud_ema + 0.5 * ae)
-        ae_n = np.clip((self.aud_ema - float(self.aud_ema.min()) * 0.85) / max(float(self.aud_ema.max()) * 1.05, 1e-5), 0.05, 1.0)
+        self.aud_ema = ae if self.aud_ema is None else (0.45 * self.aud_ema + 0.55 * ae)
+        ae_scale = max(float(self.aud_ema.max()), 0.14)
+        ae_n = np.clip(self.aud_ema / ae_scale, 0.04, 1.0)
         for pi in range(14):
             bx0 = 1066 + pi * 13
-            bh = int(ae_n[pi] * 74)
-            col = self.lut[int(min(255, 90 + ae_n[pi] * 165))]
+            bh = max(3, int(ae_n[pi] * 74))
+            col = self.lut[int(min(255, 65 + ae_n[pi] * 190))]
             frame[398 - bh:398, bx0:bx0 + 9] = col
 
         # 4. EPISODIC MEMORY PANEL (y=434..526, x=812..1252): 24 Log-Spaced Recall Bars!
