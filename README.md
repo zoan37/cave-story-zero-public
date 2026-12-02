@@ -3,6 +3,7 @@
 A **14.39M-parameter (55 MB) pure end-to-end Audio-Visual + Episodic Memory Transformer** that plays Cave Story live from **Cold Frame 0** through **85 unique stages**, defeats the **Undead Core**, escapes the collapsing Balcony, and reaches **Official Rolling Credits & `"洞窟物語 おわり / Thank you!"`** — with **0% human gameplay data**.
 
 - **Project Page & Interactive Mind-View:** [zoan.space/cave-story-zero](https://zoan.space/cave-story-zero/)
+- **Full 3h 23m Live Playthrough (YouTube, 720p50 Mind-View + Stereo Audio):** [youtube.com/watch?v=_G-1tRtkOj4](https://www.youtube.com/watch?v=_G-1tRtkOj4)
 - **v1.0 Weights (`55 MB` `.pt`):** See [GitHub Releases (`v1.0`)](https://github.com/zoan37/cave-story-zero-public/releases/tag/v1.0) (`SHA256`: `8a0f0a85f77803e58ae8a1586db12e70edc4117bd6f92f9b6925947896d2cd25`)
 
 ---
