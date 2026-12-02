@@ -1,0 +1,28 @@
+=== PORTABLE VANILLA PYTORCH FULL-GAME VERIFY (device=cuda:0, dtype=bf16, T=0.00) ===
+  [PORTABLE] f= 25000/610000 (  8.33m) stg=11 uniq_stgs=10 hp= 1/ 6 fl= 17 | 109.6 fps
+  [PORTABLE] f= 50000/610000 ( 16.67m) stg= 5 uniq_stgs=15 hp= 1/13 fl= 27 | 109.7 fps
+  [PORTABLE] f= 75000/610000 ( 25.00m) stg=11 uniq_stgs=19 hp=13/13 fl= 31 | 109.7 fps
+  [PORTABLE] f=100000/610000 ( 33.33m) stg= 6 uniq_stgs=23 hp=16/16 fl= 43 | 109.8 fps
+  [PORTABLE] f=125000/610000 ( 41.67m) stg=25 uniq_stgs=27 hp= 5/16 fl= 50 | 109.7 fps
+  [PORTABLE] f=150000/610000 ( 50.00m) stg=11 uniq_stgs=29 hp= 9/16 fl= 57 | 109.6 fps
+  [PORTABLE] f=175000/610000 ( 58.33m) stg= 6 uniq_stgs=29 hp=17/26 fl= 60 | 109.5 fps
+  [PORTABLE] f=200000/610000 ( 66.67m) stg= 6 uniq_stgs=30 hp= 1/26 fl= 68 | 109.6 fps
+  [PORTABLE] f=225000/610000 ( 75.00m) stg=10 uniq_stgs=32 hp=14/26 fl= 76 | 109.6 fps
+  [PORTABLE] f=250000/610000 ( 83.33m) stg=10 uniq_stgs=34 hp= 8/26 fl= 80 | 109.6 fps
+  [PORTABLE] f=275000/610000 ( 91.67m) stg= 1 uniq_stgs=34 hp= 3/31 fl= 85 | 109.6 fps
+  [PORTABLE] f=300000/610000 (100.00m) stg=10 uniq_stgs=34 hp=21/31 fl= 86 | 109.6 fps
+  [PORTABLE] f=325000/610000 (108.33m) stg=10 uniq_stgs=35 hp=21/31 fl= 92 | 109.6 fps
+  [PORTABLE] f=350000/610000 (116.67m) stg=39 uniq_stgs=41 hp= 6/36 fl=100 | 109.6 fps
+  [PORTABLE] f=375000/610000 (125.00m) stg=45 uniq_stgs=46 hp= 3/36 fl=118 | 109.6 fps
+  [PORTABLE] f=400000/610000 (133.33m) stg=47 uniq_stgs=48 hp= 2/36 fl=128 | 109.6 fps
+  [PORTABLE] f=425000/610000 (141.67m) stg=10 uniq_stgs=53 hp=28/36 fl=138 | 109.7 fps
+  [PORTABLE] f=450000/610000 (150.00m) stg=52 uniq_stgs=57 hp= 1/41 fl=142 | 109.7 fps
+  [PORTABLE] f=475000/610000 (158.33m) stg=18 uniq_stgs=64 hp= 1/41 fl=153 | 109.7 fps
+  [PORTABLE] f=500000/610000 (166.67m) stg=56 uniq_stgs=67 hp=38/41 fl=170 | 109.7 fps
+  [PORTABLE] f=525000/610000 (175.00m) stg= 6 uniq_stgs=67 hp=26/41 fl=181 | 109.7 fps
+  [PORTABLE] f=550000/610000 (183.33m) stg=63 uniq_stgs=70 hp=20/50 fl=183 | 109.7 fps
+  [PORTABLE] f=575000/610000 (191.67m) stg=68 uniq_stgs=75 hp= 1/50 fl=190 | 109.7 fps
+  [PORTABLE] f=600000/610000 (200.00m) stg= 0 uniq_stgs=82 hp=40/50 fl=191 | 109.7 fps
+  [PORTABLE] f=610000/610000 (203.33m) stg= 0 uniq_stgs=85 hp=40/50 fl=191 | 109.7 fps
+  [SAVED] /tmp/portable_vanilla_pytorch_r240_bf16_T0_fullgame_trace.txt
+=== PORTABLE VERIFY DONE: 610000f (203.33m), uniq_stgs=85, fl=191, hp=40/50 ===
