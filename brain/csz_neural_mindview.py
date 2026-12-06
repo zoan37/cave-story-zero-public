@@ -70,10 +70,21 @@ class PortableAVMemEngine:
         else:
             self.dtype = torch.bfloat16
 
-        self.net = PureTransformerAudioVisualMem(n_act=32).to(device)
         ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
         sd = ck.get("model", ck.get("state_dict", ck)) if isinstance(ck, dict) else ck
         sd = {k.replace("_orig_mod.", "").replace("module.", ""): v for k, v in sd.items()}
+        # Auto-detect temporal brain architecture (supports both v1.0 14.39M [384/6L/6H] and v1.1 33.64M [512/10L/8H]!)
+        d_temp = int(sd["temp_norm.weight"].shape[0])
+        n_temp_layers = sum(
+            1 for k in sd if k.startswith("temp_blocks.") and k.endswith(".norm1.weight")
+        )
+        n_temp_heads = d_temp // 64
+        self.net = PureTransformerAudioVisualMem(
+            n_act=32,
+            d_temp=d_temp,
+            n_temp_layers=n_temp_layers,
+            n_temp_heads=n_temp_heads,
+        ).to(device)
         self.net.load_state_dict(sd, strict=True)
         self.net.to(device=device, dtype=self.dtype).eval()
         # Keep gx/gy in float32 for exact spatial soft-argmax readout
